@@ -1,0 +1,64 @@
+name: Build StructureAI iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-ipa.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: structureai-ios-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-unsigned-ipa:
+    # Public repositories receive free, unlimited use of standard hosted runners.
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - name: Check out app source
+        uses: actions/checkout@v4
+
+      - name: Inspect Xcode toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build for generic iOS device
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ios/StructureAI.xcodeproj \
+            -scheme StructureAI \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath "$RUNNER_TEMP/StructureAIBuild" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/StructureAIBuild/Build/Products/Release-iphoneos/StructureAI.app"
+          test -d "$APP_PATH"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/StructureAI.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload StructureAI-unsigned.ipa
+          test -s StructureAI-unsigned.ipa
+          /usr/bin/unzip -l StructureAI-unsigned.ipa | head -40
+          cp StructureAI-unsigned.ipa "$GITHUB_WORKSPACE/StructureAI-unsigned.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StructureAI-unsigned-IPA
+          path: StructureAI-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
