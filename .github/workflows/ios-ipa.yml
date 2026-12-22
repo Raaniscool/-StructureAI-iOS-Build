@@ -1,4 +1,4 @@
-name: Build StructureAI iOS IPA
+name: Build Wild Lands iOS IPA
 
 on:
   workflow_dispatch:
@@ -6,23 +6,23 @@ on:
     branches: [main]
     paths:
       - "ios/**"
+      - "WildLands/**"
+      - "scripts/**"
       - ".github/workflows/ios-ipa.yml"
-      - "README.md"
 
 permissions:
   contents: read
 
 concurrency:
-  group: structureai-ios-ipa-${{ github.ref }}
+  group: wild-lands-ios-ipa-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build-unsigned-ipa:
-    # Public repositories receive free, unlimited use of standard hosted runners.
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
-      - name: Check out app source
+      - name: Check out Wild Lands source
         uses: actions/checkout@v4
 
       - name: Inspect Xcode toolchain
@@ -30,6 +30,12 @@ jobs:
           sw_vers
           xcodebuild -version
           xcodebuild -showsdks
+
+      - name: Generate app icon
+        run: |
+          python3 -m pip install --user pillow
+          python3 scripts/generate_wildlands_icon.py
+          test -s ios/StructureAI/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 
       - name: Build for generic iOS device
         run: |
@@ -39,31 +45,34 @@ jobs:
             -scheme StructureAI \
             -destination 'generic/platform=iOS' \
             -configuration Release \
-            -derivedDataPath "$RUNNER_TEMP/StructureAIBuild" \
+            -derivedDataPath "$RUNNER_TEMP/WildLandsBuild" \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Package unsigned IPA
+      - name: Package and verify unsigned IPA
         run: |
           set -euo pipefail
-          APP_PATH="$RUNNER_TEMP/StructureAIBuild/Build/Products/Release-iphoneos/StructureAI.app"
+          APP_PATH="$RUNNER_TEMP/WildLandsBuild/Build/Products/Release-iphoneos/StructureAI.app"
           test -d "$APP_PATH"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundlePackageType' "$APP_PATH/Info.plist" | grep -qx 'APPL'
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist" | grep -qx 'com.raan.wildlands'
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP_PATH/Info.plist" | grep -qx 'Wild Lands'
           EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
           test -s "$APP_PATH/$EXECUTABLE"
           file "$APP_PATH/$EXECUTABLE"
+          test -s "$APP_PATH/AppIcon60x60@2x.png" || find "$APP_PATH" -iname '*AppIcon*' -print
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/StructureAI.app"
+          /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/Wild Lands.app"
           cd "$RUNNER_TEMP/ipa"
-          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload StructureAI-unsigned.ipa
-          test -s StructureAI-unsigned.ipa
-          /usr/bin/unzip -l StructureAI-unsigned.ipa | head -40
-          cp StructureAI-unsigned.ipa "$GITHUB_WORKSPACE/StructureAI-unsigned.ipa"
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload WildLands-unsigned.ipa
+          test -s WildLands-unsigned.ipa
+          /usr/bin/unzip -l WildLands-unsigned.ipa | head -50
+          cp WildLands-unsigned.ipa "$GITHUB_WORKSPACE/WildLands-unsigned.ipa"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: StructureAI-unsigned-IPA
-          path: StructureAI-unsigned.ipa
+          name: Wild-Lands-unsigned-IPA
+          path: WildLands-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
