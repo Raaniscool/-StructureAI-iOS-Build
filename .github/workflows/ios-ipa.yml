@@ -67,7 +67,7 @@ jobs:
           file "$APP_PATH/$EXECUTABLE"
           test -s "$APP_PATH/Assets.car"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/Wild Lands.app"
+          /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/WildLands.app"
           cd "$RUNNER_TEMP/ipa"
           /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload WildLands-unsigned.ipa
           test -s WildLands-unsigned.ipa
