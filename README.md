@@ -11,3 +11,5 @@ Every successful workflow run uploads an unsigned IPA named `StructureAI-unsigne
 The main research repository remains private: https://github.com/Raaniscool/StructureAI
 
 No backend, training corpus, worker token, signing certificate, private key, or provisioning profile is included here.
+
+Build workflow trigger check: the app-only IPA workflow runs on README and iOS source updates.
