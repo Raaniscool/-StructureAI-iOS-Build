@@ -1,4 +1,5 @@
 name: Build Wild Lands iOS IPA
+# Rebuild after fixing the startup death overlay and initial render guard.
 
 on:
   workflow_dispatch:
