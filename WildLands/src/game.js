@@ -170,11 +170,14 @@ function renderNearby() {
   info.innerHTML = html || '<div class="nearby-empty">Nothing close enough to interact with. Explore the area.</div>';
 
   const selected = getHotbarItem(world, selectedSlot);
-  $("#actionHint").textContent = selected?.kind === "placeable"
-    ? `Selected: ${selected.name}. Click nearby clear ground to place it.`
-    : selected?.count
-      ? `Selected: ${selected.name}. ${selected.kind === "food" ? "Press R to eat." : "Use E to gather or Space to attack."}`
-      : "Choose a hotbar item or gather materials to craft.";
+  const actionHint = $("#actionHint");
+  if (actionHint) {
+    actionHint.textContent = selected?.kind === "placeable"
+      ? `Selected: ${selected.name}. Click nearby clear ground to place it.`
+      : selected?.count
+        ? `Selected: ${selected.name}. ${selected.kind === "food" ? "Press R to eat." : "Use E to gather or Space to attack."}`
+        : "Choose a hotbar item or gather materials to craft.";
+  }
 }
 
 function renderWorld() {
