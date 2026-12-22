@@ -45,13 +45,7 @@ jobs:
       - name: Build for generic iOS device
         run: |
           set -o pipefail
-          xcodebuild \\
-            -project ios/StructureAI.xcodeproj \\
-            -scheme StructureAI \\
-            -destination 'generic/platform=iOS' \\
-            -configuration Release \\
-            -derivedDataPath "$RUNNER_TEMP/WildLandsBuild" \\
-            CODE_SIGNING_ALLOWED=NO
+          xcodebuild -project ios/StructureAI.xcodeproj -scheme StructureAI -destination 'generic/platform=iOS' -configuration Release -derivedDataPath "$RUNNER_TEMP/WildLandsBuild" CODE_SIGNING_ALLOWED=NO
 
       - name: Package and verify unsigned IPA
         run: |
@@ -81,11 +75,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="wild-lands-build-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" "$GITHUB_WORKSPACE/WildLands-unsigned.ipa" \\
-            --repo "$GITHUB_REPOSITORY" \\
-            --title "Wild Lands iOS build ${GITHUB_RUN_NUMBER}" \\
-            --notes "Unsigned iOS IPA. Download WildLands-unsigned.ipa directly and import it into your sideloader." \\
-            --latest
+          gh release create "$TAG" "$GITHUB_WORKSPACE/WildLands-unsigned.ipa" --repo "$GITHUB_REPOSITORY" --title "Wild Lands iOS build ${GITHUB_RUN_NUMBER}" --notes "Unsigned iOS IPA. Download WildLands-unsigned.ipa directly and import it into your sideloader." --latest
 
       - name: Upload backup workflow artifact
         uses: actions/upload-artifact@v4
