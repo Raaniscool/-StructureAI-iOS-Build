@@ -7,9 +7,9 @@
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleDisplayName</key>
-  <string>StructureAI</string>
+  <string>Wild Lands</string>
   <key>CFBundleName</key>
-  <string>StructureAI</string>
+  <string>Wild Lands</string>
   <key>CFBundleIdentifier</key>
   <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
   <key>CFBundleShortVersionString</key>
@@ -25,7 +25,7 @@
   <key>UIUserInterfaceStyle</key>
   <string>Dark</string>
   <key>NSLocalNetworkUsageDescription</key>
-  <string>Connect to a StructureAI worker on your private network when configured.</string>
+  <string>Connect to a Wild Lands worker on your private network when configured.</string>
   <key>NSAppTransportSecurity</key>
   <dict><key>NSAllowsLocalNetworking</key><true/></dict>
   <key>UISupportedInterfaceOrientations</key>
