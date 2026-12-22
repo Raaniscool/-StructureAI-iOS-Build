@@ -377,9 +377,9 @@ function handleKeyDown(event) {
   if (key === "r") doEat();
   if (key === "i" || key === "tab") {
     event.preventDefault();
-    switchPanel("inventory");
+    openDrawer("inventory");
   }
-  if (key === "c") switchPanel("crafting");
+  if (key === "c") openDrawer("crafting");
   if (key === "p") togglePause();
   if (key === "escape") closeHelp();
 }
