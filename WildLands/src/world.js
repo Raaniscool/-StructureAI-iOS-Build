@@ -298,8 +298,10 @@ export function placeItem(world, itemId, x, y) {
   if (!inBounds(x, y)) return { ok: false, message: "You cannot build outside the map." };
   const terrain = getTile(world, x, y);
   if (terrain === TILE.water || terrain === TILE.shallow || terrain === TILE.stone) return { ok: false, message: "You need clear, level ground for that." };
+  if (Math.hypot(world.player.x - (x + 0.5), world.player.y - (y + 0.5)) < 0.85) return { ok: false, message: "Move a little farther away before placing that." };
   if (world.objects.some(object => Math.floor(object.x) === x && Math.floor(object.y) === y)) return { ok: false, message: "Clear that spot first." };
   if (world.placed.some(item => Math.floor(item.x) === x && Math.floor(item.y) === y)) return { ok: false, message: "There is already something built there." };
+  if (world.animals.some(animal => Math.floor(animal.x) === x && Math.floor(animal.y) === y)) return { ok: false, message: "An animal is standing there. Choose another spot." };
   removeItem(world, itemId, 1);
   world.placed.push({ id: world.nextId++, type: itemId, x: x + 0.5, y: y + 0.5 });
   return { ok: true, message: `${ITEMS[itemId].name.replace(" Kit", "")} placed.` };
