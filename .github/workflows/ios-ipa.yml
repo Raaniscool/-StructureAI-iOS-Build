@@ -31,10 +31,15 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Generate app icon
         run: |
-          python3 -m pip install --user pillow
-          python3 scripts/generate_wildlands_icon.py
+          python -m pip install pillow
+          python scripts/generate_wildlands_icon.py
           test -s ios/StructureAI/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 
       - name: Build for generic iOS device
@@ -60,7 +65,7 @@ jobs:
           EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
           test -s "$APP_PATH/$EXECUTABLE"
           file "$APP_PATH/$EXECUTABLE"
-          test -s "$APP_PATH/AppIcon60x60@2x.png" || find "$APP_PATH" -iname '*AppIcon*' -print
+          test -s "$APP_PATH/Assets.car"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/Wild Lands.app"
           cd "$RUNNER_TEMP/ipa"
