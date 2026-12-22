@@ -1,13 +1,11 @@
 import SwiftUI
 
 @main
-struct StructureAIApp: App {
-    @StateObject private var service = StructureAIService()
-
+struct WildLandsApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(service)
+                .ignoresSafeArea()
                 .preferredColorScheme(.dark)
         }
     }
