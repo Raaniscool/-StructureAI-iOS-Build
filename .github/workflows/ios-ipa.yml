@@ -43,6 +43,9 @@ jobs:
           python scripts/generate_wildlands_icon.py
           test -s ios/StructureAI/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 
+      - name: Run gameplay regression tests
+        run: node --test WildLands/tests/*.test.mjs
+
       - name: Build for generic iOS device
         run: |
           set -o pipefail
