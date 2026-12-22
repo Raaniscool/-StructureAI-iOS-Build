@@ -47,6 +47,11 @@ jobs:
           set -euo pipefail
           APP_PATH="$RUNNER_TEMP/StructureAIBuild/Build/Products/Release-iphoneos/StructureAI.app"
           test -d "$APP_PATH"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundlePackageType' "$APP_PATH/Info.plist" | grep -qx 'APPL'
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          test -s "$APP_PATH/$EXECUTABLE"
+          file "$APP_PATH/$EXECUTABLE"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           /usr/bin/ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/StructureAI.app"
           cd "$RUNNER_TEMP/ipa"
