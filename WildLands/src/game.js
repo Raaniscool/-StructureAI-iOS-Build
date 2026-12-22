@@ -321,6 +321,7 @@ function updateGame(dt) {
   }
   if (world.player.health <= 0) {
     gamePaused = true;
+    $("#deathOverlay").classList.remove("hidden");
     $("#deathOverlay").classList.add("visible");
   }
 }
@@ -359,6 +360,7 @@ function respawn() {
   gamePaused = false;
   $("#pauseButton").textContent = "Ⅱ PAUSE";
   $("#deathOverlay").classList.remove("visible");
+  $("#deathOverlay").classList.add("hidden");
   updateStatus("You recovered at the valley edge. Your supplies are still with you.");
   saveGame();
   renderAll();
@@ -469,6 +471,7 @@ $("#newWorldButton").addEventListener("click", () => {
   selectedSlot = 0;
   gamePaused = false;
   $("#deathOverlay").classList.remove("visible");
+  $("#deathOverlay").classList.add("hidden");
   updateStatus("A new valley awaits. Gather wood and stone to get started.");
   renderAll();
 });
