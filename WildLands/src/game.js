@@ -141,8 +141,8 @@ function renderRecipes() {
 }
 
 function renderNearby() {
-  const nearbyObject = getNearestObject(world, 2.1);
-  const nearbyAnimal = getNearestAnimal(world, 2.5);
+  const nearbyObject = getNearestObject(world, 2.0);
+  const nearbyAnimal = getNearestAnimal(world, 2.3);
   const campfire = getNearbyStation(world, "campfire", 3.0);
   const workbench = getNearbyStation(world, "workbench", 2.5);
   const info = $("#nearbyInfo");
@@ -195,7 +195,7 @@ function renderAll() {
 }
 
 function doGather() {
-  const object = getNearestObject(world, 2.1);
+  const object = getNearestObject(world, 2.0);
   if (!object) {
     updateStatus("No resource close enough. Walk beside a tree, rock, or berry bush.");
     return;
@@ -209,7 +209,7 @@ function doGather() {
 }
 
 function doAttack() {
-  const animal = getNearestAnimal(world, 2.5);
+  const animal = getNearestAnimal(world, 2.3);
   if (!animal) {
     updateStatus("No animal in reach. Get closer before swinging.");
     return;
@@ -268,7 +268,7 @@ function worldClick(event) {
     doPlace(position.x, position.y);
     return;
   }
-  const nearbyObject = getNearestObject(world, 2.25);
+  const nearbyObject = getNearestObject(world, 2.0);
   if (nearbyObject) {
     const result = harvestObject(world, nearbyObject.id);
     updateStatus(result.message);
@@ -277,7 +277,7 @@ function worldClick(event) {
     renderAll();
     return;
   }
-  const animal = getNearestAnimal(world, 2.5);
+  const animal = getNearestAnimal(world, 2.3);
   if (animal) {
     const result = attackAnimal(world, animal.id);
     updateStatus(result.message);
