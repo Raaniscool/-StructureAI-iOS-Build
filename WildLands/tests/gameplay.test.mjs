@@ -49,7 +49,7 @@ test("cooking reserves raw meat and completes into cooked meat", () => {
   addItem(world, "raw_meat", 2);
   assert.equal(cookMeat(world, 1).ok, true);
   assert.equal(getInventoryCount(world, "raw_meat"), 1);
-  updateWorld(world, 7.1);
+  for (let i = 0; i < 71; i++) updateWorld(world, 0.1);
   assert.equal(getInventoryCount(world, "cooked_meat"), 1);
 });
 
