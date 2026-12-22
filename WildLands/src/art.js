@@ -277,8 +277,15 @@ export function drawWorld(ctx, canvas, world, selectedObjectId = null) {
 
 export function canvasToWorld(canvas, world, clientX, clientY) {
   const bounds = canvas.getBoundingClientRect();
-  const localX = (clientX - bounds.left) * (canvas.width / bounds.width);
-  const localY = (clientY - bounds.top) * (canvas.height / bounds.height);
+  // The canvas uses object-fit: contain. Account for the letterboxed area so
+  // taps map to the same world tile on both portrait and landscape screens.
+  const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height);
+  const renderedWidth = canvas.width * scale;
+  const renderedHeight = canvas.height * scale;
+  const offsetX = (bounds.width - renderedWidth) / 2;
+  const offsetY = (bounds.height - renderedHeight) / 2;
+  const localX = (clientX - bounds.left - offsetX) / scale;
+  const localY = (clientY - bounds.top - offsetY) / scale;
   return {
     x: Math.floor((localX + world.player.x * TILE_SIZE - canvas.width / 2) / TILE_SIZE),
     y: Math.floor((localY + world.player.y * TILE_SIZE - canvas.height / 2) / TILE_SIZE)
